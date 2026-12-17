@@ -146,6 +146,16 @@ jobs:
             -keystore "${KEYSTORE_TMP}" \
             -storepass:env ANDROID_KEYSTORE_PASSWORD \
             -alias "${ANDROID_KEY_ALIAS}" >/dev/null
+            ACTUAL_CERT_SHA256="$(keytool -exportcert \
+              -keystore "${KEYSTORE_TMP}" \
+              -storepass:env ANDROID_KEYSTORE_PASSWORD \
+              -alias "${ANDROID_KEY_ALIAS}" | sha256sum | awk '{print tolower($1)}')"
+            EXPECTED_CERT_SHA256="a032cd3189cf8e87373ad364af2da81b0fe4bee91ee9d6251fbd584be8506285"
+            if [ "${ACTUAL_CERT_SHA256}" != "${EXPECTED_CERT_SHA256}" ]; then
+              echo "::error::GitHub Keystore certificate does not match local release certificate."
+              exit 1
+            fi
+            echo "Keystore certificate SHA-256 fingerprint matched."
 
       - name: Build Signed Play Release AAB and Direct Release APK
         if: steps.signing_check.outputs.ready == 'true'
