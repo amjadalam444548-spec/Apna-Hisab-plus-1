@@ -172,7 +172,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          PLAY_MANIFEST="android/app/build/intermediates/merged_manifest/playRelease/processPlayReleaseManifest/AndroidManifest.xml"
+          PLAY_MANIFEST="android/app/build/intermediates/merged_manifest/playRelease/processPlayReleaseMainManifest/AndroidManifest.xml"
           if [ ! -f "${PLAY_MANIFEST}" ]; then
             echo "::error::Missing Play Release merged manifest at ${PLAY_MANIFEST}"
             exit 1
